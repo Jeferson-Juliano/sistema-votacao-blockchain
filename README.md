@@ -1,17 +1,28 @@
-# Sample Hardhat 3 Project (minimal)
+# Sistema de Votação em BLOCKCHAIN
 
-This project has a minimal setup of Hardhat 3, without any plugins.
+## Passo a Passo para inicializar a aplicação:
+Para inicializar a aplicação localmente, siga os passos abaixo:
 
-## What's included?
+### 1. Inicializar o nó local da blockchain.
+    Abra o terminal na pasta raiz do projeto e execute:
+        npx hardhat node
+    *Mantenha este terminal aberto enquanto estiver utilizando a aplicação.
 
-The project includes native support for TypeScript, Hardhat scripts, tasks, and support for Solidity compilation and tests.
+### 2 Implantar o contrato.
+Obs: Caso o contrato ainda não esteja compilado execute:
+    npx hardhat compile
 
-# Passo a Passo para inicializar a aplicação:
+    Em uma segunda janela do terminal, ainda na raiz do projeto execute:
+        npx hardhat run scripts/deploy.js --network localhost
+    *Esse comando realiza o deploy do contrato na blockchain local e atualiza o arquivo contrato-endereco.json com o endereço do contrato.
 
-No terminal faça:
-1) npx hardhat node
-2) em outra aba: npx hardhat run scripts/deploy.js --network localhost
-3) para inicializar o frontnd: npm run dev -- --host
-* se o contrato não estiver compilado use: npx hardhat compile
+### 3 Iniciar o FrontEnd.
+    Abra uma terceira janela do terminal e execute:
+        npm run dev -- --host
+    *Abra o endereço retornado pelo Vite em um navegador web, também mantenha este terminal aberto enquanto estiver utilizando a aplicação.
+
+### Resultados das ações:
+Os resultados das ações dos botões serão exibidos no DevTools do seu navegador.
+    Para acessar os resultados, no navegador pressione a tecla "F12" e selecione a aba "Console".
 
 

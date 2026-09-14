@@ -10,7 +10,8 @@ The project includes native support for TypeScript, Hardhat scripts, tasks, and 
 
 No terminal faça:
 1) npx hardhat node
-2) em outra aba: npx hardhat run scripts/deploy.js
+2) em outra aba: npx hardhat run scripts/deploy.js --network localhost
+3) para inicializar o frontnd: npm run dev -- --host
 * se o contrato não estiver compilado use: npx hardhat compile
 
 

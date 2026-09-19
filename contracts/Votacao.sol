@@ -12,6 +12,10 @@ contract Votacao {
 
     // Guarda as propostas
     Proposta[] public propostas;
+    
+    function propostasLength() public view returns (uint) {
+        return propostas.length;
+    }
 
     // Guarda se cada endereço já votou
     mapping(address => bool) public jaVotou;

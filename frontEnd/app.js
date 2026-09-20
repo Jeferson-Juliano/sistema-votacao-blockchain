@@ -6,7 +6,6 @@ import Votacao from "../artifacts/contracts/Votacao.sol/Votacao.json";
 
 let evmClient;
 let provider;
-let contrato;
 
 async function obterCliente() {
     if (!evmClient) {
@@ -17,7 +16,7 @@ async function obterCliente() {
             },
             api: {
                 supportedNetworks: {
-                     "0x7a69": "http://127.0.0.1:8545",
+                    "0x7a69": `http://${window.location.hostname}:8545`,
                 },
             },
         });
@@ -33,6 +32,15 @@ async function entrarMetaMask() {
         const { accounts, chainId } = await evmClient.connect({
             chainIds: ["0x7a69"],
     })
+    await evmClient.switchChain({
+        chainId: "0x7a69",
+        chainConfiguration: {
+            chainId: "0x7a69",
+            chainName: "Hardhat Local",
+            nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+            rpcUrls: [`http://${window.location.hostname}:8545`],
+        },
+    });
     console.log('Connected accounts:', accounts[0]);
 
     if (!accounts || !accounts.length) {
@@ -58,17 +66,19 @@ async function entrarMetaMask() {
     }
 }
 
-async function obterContrato() {
-    contrato = new ethers.Contract(enderecoContrato.address,Votacao.abi,provider);
+async function obterContrato(alvo) {
+    return new ethers.Contract(enderecoContrato.address, Votacao.abi, alvo);
 }
+
 
 
 async function buscarPropostas() {
     try {
-        await obterContrato();
+        const contrato = await obterContrato(provider);
+
         console.log("Endereço:", enderecoContrato.address);
 
-        const propostasLength = Number(await contrato.propostasLength())
+        const propostasLength = Number(await contrato.propostasLength());
 
         for (let i = 0; i < propostasLength; i++) {
             const proposta = await contrato.propostas(i);
@@ -81,10 +91,48 @@ async function buscarPropostas() {
 }
 
 async function jaVotou(endereco) {
-    let votou = await contrato.jaVotou(endereco)
+    const contrato = await obterContrato(provider);
+    let votou = await contrato.jaVotou(endereco);
+
     return votou;
 }
 
+async function votar(indice) {
+    const signer = await provider.getSigner();
+    const contrato = await obterContrato(signer);
+
+    try {
+        const tx = await contrato.votar(indice);
+        await tx.wait();
+    } catch (error) {
+        if (error.code === 4001) {
+            console.log("O usuario recusou a assinatura.");
+        } else {
+            console.log(error);
+        }
+    }
+}
+
+function criarOpcaoVoto(nome, indice){
+    const card = document.createElement("div");
+    const titulo = document.createElement("h3");
+    const botaoVotar = document.createElement("button");
+
+    card.classList.add("card");
+    card.id = "opcao" + indice;
+
+    titulo.textContent = nome;
+
+    botaoVotar.textContent = "Votar";
+    botaoVotar.addEventListener("click", () => {
+        votar(indice);
+    });
+    
+    document.getElementById("secao").appendChild(card);
+
+    document.getElementById(card.id).appendChild(titulo);
+    document.getElementById(card.id).appendChild(botaoVotar);
+}
 
 window.entrarMetaMask = entrarMetaMask;
 window.buscarPropostas = buscarPropostas;

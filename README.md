@@ -5,7 +5,7 @@ Para inicializar a aplicação localmente, siga os passos abaixo:
 
 ### 1. Inicializar o nó local da blockchain.
     Abra o terminal na pasta raiz do projeto e execute:
-        npx hardhat node
+        npx hardhat node --hostname 0.0.0.0  
     *Mantenha este terminal aberto enquanto estiver utilizando a aplicação.
 
 ### 2 Implantar o contrato.
@@ -22,7 +22,7 @@ Obs: Caso o contrato ainda não esteja compilado execute:
     *Abra o endereço retornado pelo Vite em um navegador web, também mantenha este terminal aberto enquanto estiver utilizando a aplicação.
 
 ### Resultados das ações:
-Os resultados das ações dos botões serão exibidos no DevTools do seu navegador.
+Alguns resultados das ações serão exibidos no DevTools do seu navegador.
     Para acessar os resultados, no navegador pressione a tecla "F12" e selecione a aba "Console".
 
 

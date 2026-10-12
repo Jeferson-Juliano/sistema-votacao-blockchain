@@ -13,7 +13,7 @@ Obs: Caso o contrato ainda não esteja compilado execute:
     npx hardhat compile
 
     Em uma segunda janela do terminal, ainda na raiz do projeto execute:
-        npx hardhat run scripts/deploy.js --network localhost
+       npx hardhat run scripts/deploy.js --network sepolia
     *Esse comando realiza o deploy do contrato na blockchain local e atualiza o arquivo contrato-endereco.json com o endereço do contrato.
 
 ### 3 Iniciar o FrontEnd.

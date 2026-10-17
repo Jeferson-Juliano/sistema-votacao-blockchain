@@ -44,6 +44,7 @@ async function entrarMetaMask() {
 
         console.log("Carteira conectada:", accounts[0]);
         console.log("Rede conectada:", chainId);
+        alert("Carteira conectada com sucesso! Prossiga para a página de Votação");
 
         const eip1193Provider = evmClient.getProvider();
         provider = new ethers.BrowserProvider(eip1193Provider);
@@ -51,8 +52,10 @@ async function entrarMetaMask() {
     } catch (erro) {
         if (erro.code === 4001) {
             console.log("Usuário recusou a conexão.");
+            alert("Conexão recusada!");
         } else {
             console.error("Erro:", erro);
+            alert("Erro! Tente novamente.");
         }
     }
 }
@@ -84,8 +87,8 @@ async function desconectar() {
             method: "wallet_revokePermissions",
             params: [{ eth_accounts: {} }],
         });
+        alert("Carteira desconectada");
     } catch (erro) {
-       
         console.error("Não foi possível revogar a permissão automaticamente:", erro);
     } finally {
         provider = null;
@@ -192,7 +195,7 @@ function montarResultados(resultados) {
     if (vencedorInfo) {
         vencedorInfo.textContent = totalVotos === 0
             ? "Ainda não há votos registrados."
-            : `Proposta em 1º lugar: ${vencedor.nome} (${vencedor.votos} voto(s))`;
+            : `Proposta em 1º lugar: ${vencedor.nome} (${vencedor.votos} voto)`;
     }
 
     resultados.forEach((r) => {

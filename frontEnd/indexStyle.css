@@ -1,0 +1,284 @@
+body{
+    display: flex;  
+    margin: 0px;
+    padding: 0px; 
+}
+
+#esquerda {
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    color: white;
+    background-color: #3d065f;
+    height: 100dvh;   
+    width: 50dvw;
+    padding: 20px 0; 
+    box-sizing: border-box; 
+}
+
+#esquerda p {
+    margin-top: auto; 
+    margin-bottom: auto; 
+}
+
+#esquerda span {
+    margin-top: 0; 
+}
+
+
+#direita{
+
+    width: 50dvw;
+    padding: 2% 3% 0px 3%;
+    display: flex;
+    flex-direction: column;
+}
+#buttonSair{
+    border: none;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    width: 5dvw;
+    font-size: medium;
+    img{
+        height: 2dvh;
+    }
+}
+
+
+#loginHeader { 
+  display: flex; 
+  width: 42.1dvw; 
+} 
+
+#loginTextos { 
+   
+  width: 21.05dvw; 
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  padding-left: 2dvw; 
+} 
+
+#mensagem { 
+  font-size: 2em; 
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; 
+  color: rgba(0, 0, 0, 0.612); 
+  line-height: 1; 
+} 
+
+#loginSpan { 
+  font-size: 4em; 
+  font-weight: bold;
+  line-height: 1;
+  font-family: 'Poppins', sans-serif;
+} 
+
+#loginImagem { 
+    
+    width: 21.05dvw; 
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;   
+    gap: 10px;
+    padding-right: 3dvh; 
+}
+
+
+#loginImagem img { 
+    height: 10dvh; 
+    object-fit: contain;
+}
+
+
+
+
+#acoes{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 15% 0 0 0;
+    height: 100%;
+    background-image: url('imgs/Dawloand\ MetaMask.png'); 
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    background-size: 80% auto;  
+    
+    div{
+        border: 1px solid black;
+        border-radius: 2dvh;
+        padding: 5px;        
+        margin-top: 10%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        a{
+            font-size: 2em;
+            text-decoration: none;
+        }
+        img{
+            margin-left: 1dvh;
+            height: 3dvh;
+        }
+
+    }
+}
+#acoes button{
+    width: 15dvw;
+    height: 10dvh;
+    border-radius: 2dvh;
+    font-size: large;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+    background-color: rgba(255, 255, 255, 0.5);
+    transition: background-color 0.3s ease;
+}
+#acoes button:hover{
+    background-color: rgba(239, 239, 239, 1);
+}
+
+
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    #esquerda,
+    #direita {
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+    }
+
+    #esquerda {
+        min-height: 40dvh;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    #esquerda h1 {
+        font-size: 2rem;
+    }
+
+    #esquerda h2 {
+        font-size: 1.2rem;
+    }
+
+    #esquerda p {
+        margin: 25px 0;
+        line-height: 1.6;
+    }
+
+    #esquerda p br {
+        display: none;
+    }
+
+    #esquerda span {
+        margin-top: 10px;
+    }
+
+    #direita {
+        min-height: 60dvh;
+        padding: 20px;
+    }
+
+    #buttonSair {
+        width: auto;
+        font-size: 1rem;
+    }
+
+    #loginHeader {
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #loginTextos,
+    #loginImagem {
+        width: 50%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    #mensagem {
+        font-size: 1.4rem;
+    }
+
+    #loginSpan {
+        font-size: 2.5rem;
+    }
+
+    #loginImagem {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    #loginImagem img {
+        max-width: 45%;
+        height: auto;
+        max-height: 65px;
+    }
+
+    #acoes {
+        padding: 40px 0 160px;
+        background-size: 80% auto;
+        background-position: bottom center;
+    }
+
+    #acoes button {
+        width: min(250px, 80%);
+        height: 55px;
+        font-size: 1rem;
+    }
+
+    #acoes div {
+        max-width: 100%;
+        padding: 8px 12px;
+    }
+
+    #acoes div a {
+        font-size: 1.3rem;
+    }
+}
+
+
+@media (max-width: 400px) {
+    #esquerda h1 {
+        font-size: 1.7rem;
+    }
+
+    #esquerda h2 {
+        font-size: 1rem;
+    }
+
+    #esquerda p {
+        font-size: 0.9rem;
+    }
+
+    #loginHeader {
+        flex-direction: column;
+    }
+
+    #loginTextos,
+    #loginImagem {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    #loginImagem img {
+        max-height: 50px;
+    }
+
+    #loginSpan {
+        font-size: 2.2rem;
+    }
+
+    #acoes {
+        padding-top: 25px;
+        background-size: 100% auto;
+    }
+}

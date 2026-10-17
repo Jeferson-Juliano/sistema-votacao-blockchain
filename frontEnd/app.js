@@ -7,6 +7,7 @@ import Votacao from "../artifacts/contracts/Votacao.sol/Votacao.json";
 let evmClient;
 let provider;
 
+
 async function obterCliente() {
     if (!evmClient) {
         evmClient = await createEVMClient({
@@ -16,11 +17,12 @@ async function obterCliente() {
             },
             api: {
                 supportedNetworks: {
-                    "0x7a69": `http://${window.location.hostname}:8545`,
+                    "0xaa36a7": import.meta.env.VITE_SEPOLIA_RPC_URL,
                 },
             },
         });
     }
+
     return evmClient;
 }
 
@@ -28,7 +30,7 @@ async function entrarMetaMask() {
     await obterCliente();
     try {
         const { accounts, chainId } = await evmClient.connect({
-            chainIds: ["0x7a69"],
+            chainIds: ["0xaa36a7"],
         });
 
         console.log('Connected accounts:', accounts[0]);
@@ -39,8 +41,14 @@ async function entrarMetaMask() {
         }
 
         await evmClient.switchChain({
-            chainId: "0x7a69",
+            chainId: "0xaa36a7",
         });
+
+        const chainIdAtual = evmClient.getChainId();
+
+        if (chainIdAtual !== "0xaa36a7") {
+            throw new Error("Não foi possível mudar para a Sepolia.");
+        }
 
         console.log("Carteira conectada:", accounts[0]);
         console.log("Rede conectada:", chainId);
@@ -130,6 +138,7 @@ async function votar(indice, botao) {
     const contrato = await obterContrato(signer);
 
     try {
+       
         const tx = await contrato.votar(indice);
         await tx.wait();
         
